@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16         
+    container_name: postgres-fastify  
+    environment:               
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:                    
+      - "${PG_PORT}:5432"
+    volumes:                   
+      - pgdata:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d # pasta com script SQL
+    networks:
+      - app-network
+  api:
+    build: .                   
+    container_name: fastify-api
+    ports:
+      - "${API_PORT}:3000"    
+    depends_on:
+      - db                    
+    environment:               
+      DATABASE_URL: ${DATABASE_URL}
+    volumes:
+      - .:/app  # permite hot reload       
+    networks:
+      - app-network
+
+volumes:
+  pgdata:                      
+
+networks:
+  app-network:
+    driver: bridge
+    
+
