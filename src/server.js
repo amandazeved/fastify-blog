@@ -1,9 +1,13 @@
 import fastify from "fastify";
 import dotenv from "dotenv";
-import { setupDB } from "./db/index.js";
-import postRoutes from "./router/postRouter.js";
+import { dirname, join } from 'path';
+import { fileURLToPath } from 'url';
+import autoload from '@fastify/autoload';
+import errorHandler from "./plugins/errorHandler.js";
 
 dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 const app = fastify({
     logger: {
@@ -13,10 +17,16 @@ const app = fastify({
     }
 });
 
-await setupDB(app);
+// Plugins (Banco, Swagger, handler de erros)
+app.register(errorHandler);
+app.register(autoload, {
+    dir: join(__dirname, 'plugins')
+});
 
-// Registras as rotas
-app.register(postRoutes);
+// Registrar todas as rotas
+app.register(autoload, {
+    dir: join(__dirname, 'routes')
+});
 
 // Rota de teste banco
 app.get('/', async (req, reply) => {

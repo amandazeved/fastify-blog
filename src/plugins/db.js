@@ -1,7 +1,8 @@
+import fp from "fastify-plugin"; 
 import fastifyPostgres from "@fastify/postgres";
 
-export async function setupDB(fastify) {
+export default fp(async (fastify) => {
     fastify.register(fastifyPostgres, {
         connectionString: process.env.DATABASE_URL,
     });
-}
+});
