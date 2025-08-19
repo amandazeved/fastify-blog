@@ -3,11 +3,11 @@ import {v4 as uuidv4} from "uuid";
 export default function postRepository(db){
     
     return {
-        async create({title, content}){
+        async create({title, content}, user_id){
             const id = uuidv4();
             const { rows } = await db.query(
-                "INSERT INTO posts (id, title, content) VALUES ($1, $2, $3) RETURNING *",
-                [id, title, content]
+                "INSERT INTO posts (id, user_id, title, content) VALUES ($1, $2, $3, $4) RETURNING *",
+                [id, user_id, title, content]
             )
             return rows[0];
         },
@@ -22,7 +22,10 @@ export default function postRepository(db){
 
         async findById(id){
             const { rows } = await db.query(
-                'SELECT id, title, content FROM posts WHERE id = $1',
+                `SELECT p.id, p.title, p.content, u.username
+                FROM posts p
+                JOIN users u ON u.id = p.user_id
+                WHERE p.id = $1`,
                 [id]
             );
             return rows[0] || null;
@@ -30,7 +33,9 @@ export default function postRepository(db){
 
         async findAll(){
             const { rows } = await db.query(
-                "SELECT * FROM posts"
+                `SELECT p.id, p.title, p.content, u.username
+                FROM posts p
+                JOIN users u ON u.id = p.user_id`
             );
             return rows;
         },

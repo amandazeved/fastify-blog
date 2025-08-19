@@ -11,34 +11,38 @@ import { withService } from "../utils/withService.js";
 
 
 export default async function postRoutes(fastify) {
-
-    fastify.post("/post", {schema: createPostSchema}, async (request, reply) =>{
+    // criar um post
+    fastify.post("/post", {schema: createPostSchema, preHandler: [fastify.authenticate]}, async (request, reply) =>{
         return withService(fastify, postRepository, postService, async (service) => {
-            const post = await service.createPost(request.body);
+            const post = await service.createPost(request.body, request.user.id);
             reply.code(201).send(post);
         })
     });
 
+    // listar todos os posts
     fastify.get("/post", {schema: listPostSchema}, async (request, reply) => {
         return withService(fastify, postRepository, postService, async (service)=> {
             return service.getAllPosts();
         })
     });
 
+    // pegar um post pelo id
     fastify.get('/post/:id', {schema: getPostSchema}, async (request, reply) => {
         return withService(fastify, postRepository, postService, async (service) => {
             return service.getPost(request.params.id);
         });
     });
 
-    fastify.put("/post/:id", {schema: updatePostSchema}, async (request, reply) => {
+    // editar um post pelo id
+    fastify.put("/post/:id", {schema: updatePostSchema, preHandler: [fastify.authenticate]}, async (request, reply) => {
         return withService(fastify, postRepository, postService, async (service) => {
             const post = await service.updatePost(request.params.id, request.body);
             reply.send(post);
         });
     });
 
-    fastify.delete("/post/:id", {schema: deletePostSchema}, async (request, reply) => {
+    // deletar um post pelo id
+    fastify.delete("/post/:id", {schema: deletePostSchema, preHandler: [fastify.authenticate]}, async (request, reply) => {
         return withService(fastify, postRepository, postService, async (service) => {
             await service.deletePost(request.params.id);
             reply.code(204).send({ message: "Post deletado"});

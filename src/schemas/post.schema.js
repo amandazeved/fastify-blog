@@ -13,6 +13,7 @@ export const createPostSchema = {
             type: 'object',
             properties: {
                 id: {type: 'string'},
+                user_id: {type: 'string'},
                 title: {type: 'string'},
                 content: { type: 'string'}
             }
@@ -56,6 +57,8 @@ export const listPostSchema = {
                 type: 'object',
                 properties: {
                     id: {type: 'string'},
+                    user_id: {type: 'string'},
+                    username: {type: 'string'},
                     title: {type: 'string'},
                     content: { type: 'string'}
                 }
@@ -88,6 +91,8 @@ export const getPostSchema = {
             type: 'object',
             properties: {
                 id: {type: 'string'},
+                user_id: {type: 'string'},
+                username: {type: 'string'},
                 title: {type: 'string'},
                 content: { type: 'string'}
             }
