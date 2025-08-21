@@ -36,7 +36,7 @@ export default async function postRoutes(fastify) {
     // editar um post pelo id
     fastify.put("/post/:id", {schema: updatePostSchema, preHandler: [fastify.authenticate]}, async (request, reply) => {
         return withService(fastify, postRepository, postService, async (service) => {
-            const post = await service.updatePost(request.params.id, request.body);
+            const post = await service.updatePost(request.params.id, request.body, request.user.id);
             reply.send(post);
         });
     });
@@ -44,7 +44,7 @@ export default async function postRoutes(fastify) {
     // deletar um post pelo id
     fastify.delete("/post/:id", {schema: deletePostSchema, preHandler: [fastify.authenticate]}, async (request, reply) => {
         return withService(fastify, postRepository, postService, async (service) => {
-            await service.deletePost(request.params.id);
+            await service.deletePost(request.params.id, request.user.id);
             reply.code(204).send({ message: "Post deletado"});
         });
     });
