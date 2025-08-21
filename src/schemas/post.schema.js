@@ -1,5 +1,6 @@
 export const createPostSchema = {
     tags: ['Post'],
+    description: 'Criação de um novo post',
     body:{
         type: 'object',
         required: ['title', 'content'],
@@ -23,6 +24,7 @@ export const createPostSchema = {
 
 export const updatePostSchema = {
     tags: ['Post'],
+    description: 'Editar um post',
     params: {
         type: 'object',
         properties: { id: { type: 'string'}},
@@ -50,6 +52,7 @@ export const updatePostSchema = {
 
 export const listPostSchema = {
     tags: ['Post'],
+    description: 'Listar todos os post',
     response:{
         200: {
             type: 'array',
@@ -69,6 +72,7 @@ export const listPostSchema = {
 
 export const deletePostSchema = {
     tags: ['Post'],
+    description: 'Deletar um post',
     params: {
         type: 'object',
         properties: {id: {type: 'string'}},
@@ -81,6 +85,7 @@ export const deletePostSchema = {
 
 export const getPostSchema = {
     tags: ['Post'],
+    description: 'Pegar um post',
     params: {
         type: 'object',
         properties: {id: {type: 'string'}},

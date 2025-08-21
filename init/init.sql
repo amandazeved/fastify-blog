@@ -27,10 +27,10 @@ CREATE TABLE IF NOT EXISTS comments (
     FOREIGN KEY (post_id) REFERENCES posts(id)
 );
 
--- CREATE TABLE IF NOT EXISTS likes (
---     user_id UUID NOT NULL,
---     post_id UUID NOT NULL,
---     UNIQUE(user_id, post_id), -- evita like duplicado do mesmo usuário no mesmo post
---     FOREIGN KEY (user_id) REFERENCES users(id),
---     FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
--- );
+CREATE TABLE IF NOT EXISTS likes (
+    user_id UUID NOT NULL,
+    post_id UUID NOT NULL,
+    UNIQUE(user_id, post_id), -- evita like duplicado do mesmo usuário no mesmo post
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+);

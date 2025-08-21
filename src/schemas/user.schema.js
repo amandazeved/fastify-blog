@@ -1,5 +1,6 @@
 export const loginUserSchema = {
     tags: ['User'],
+    description: 'Fazer login com email e senha',
     body:{
         type: 'object',
         required: ['email', 'password'],
@@ -31,6 +32,7 @@ export const loginUserSchema = {
 
 export const createUserSchema = {
     tags: ['User'],
+    description: 'Cadastrar um usuário',
     body:{
         type: 'object',
         required: ['name', 'email', 'password'],
@@ -54,6 +56,7 @@ export const createUserSchema = {
 
 export const updateUserSchema = {
     tags: ['User'],
+    description: 'Editar um usuário',
     params: {
         type: 'object',
         properties: { id: { type: 'string'}},
@@ -82,6 +85,7 @@ export const updateUserSchema = {
 
 export const listUserSchema = {
     tags: ['User'],
+    description: 'Listar todos os usuários',
     response:{
         200: {
             type: 'array',
@@ -99,6 +103,7 @@ export const listUserSchema = {
 
 export const deleteUserSchema = {
     tags: ['User'],
+    description: 'Deletar um usuário',
     params: {
         type: 'object',
         properties: {id: {type: 'string'}},
@@ -111,6 +116,7 @@ export const deleteUserSchema = {
 
 export const getUserSchema = {
     tags: ['User'],
+    description: 'Selecionar um usuário',
     params: {
         type: 'object',
         properties: {id: {type: 'string'}},

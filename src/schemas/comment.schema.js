@@ -1,5 +1,7 @@
+
 export const createCommentSchema = {
-    tags: ['Post'],
+    tags: ['Comment'],
+    description: 'Criação de um novo comentário em um post',
     body:{
         type: 'object',
         required: ['content'],
@@ -21,7 +23,8 @@ export const createCommentSchema = {
 }
 
 export const updateCommentSchema = {
-    tags: ['Post'],
+    tags: ['Comment'],
+    description: 'Editar um comentário em um post',
     params: {
         type: 'object',
         properties: { id: { type: 'string'}},
@@ -48,7 +51,8 @@ export const updateCommentSchema = {
 }
 
 export const listCommentSchema = {
-    tags: ['Post'],
+    tags: ['Comment'],
+    description: 'Listar os comentários em um post',
     params: {
         type: 'object',
         properties: { post_id: { type: 'string'}},
@@ -70,7 +74,8 @@ export const listCommentSchema = {
 }
 
 export const deleteCommentSchema = {
-    tags: ['Post'],
+    tags: ['Comment'],
+    description: 'Deletar um comentário em um post',
     params: {
         type: 'object',
         properties: {id: {type: 'string'}},
@@ -82,7 +87,8 @@ export const deleteCommentSchema = {
 }
 
 export const getCommentSchema = {
-    tags: ['Post'],
+    tags: ['Comment'],
+    description: 'Pegar um comentário em um post',
     params: {
         type: 'object',
         properties: {id: {type: 'string'}},
