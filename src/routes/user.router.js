@@ -5,6 +5,7 @@ import {
     updateUserSchema,
     loginUserSchema,
     listUserSchema,
+    refreshTokenSchema,
     getUserSchema,
     deleteUserSchema
 } from '../schemas/user.schema.js'
@@ -26,12 +27,26 @@ export default async function userRoutes(fastify) {
             try {
                 const user = await service.login(request.body);
                 const token = fastify.jwt.sign({id: user.id, email: user.email});
-                
-                reply.send({user, token});
+                const refresh_token = fastify.jwt.sign({id:user.id}, {expiresIn: '7d'});
+
+                reply.send({user, token, refresh_token});
             } catch (err) {
                 reply.code(401).send({ error: err.message });
             }
         })
+    });
+
+    fastify.post("/refresh", {schema: refreshTokenSchema}, async (request, reply) => {
+        try {
+            const { refreshtoken } = request.body;
+            const payload = fastify.jwt.verify(refreshtoken);
+            const user_id = payload.id;
+
+            const newToken = fastify.jwt.sign({id: user_id}, {expiresIn: '1h'});
+            reply.send({token : newTokwn});
+        } catch (error) {
+            reply.code(401).send({error: "Refresh token inválido ou expirado"});
+        }
     });
 
     // listar todos os usuarios

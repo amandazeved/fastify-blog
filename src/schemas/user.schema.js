@@ -5,7 +5,6 @@ export const loginUserSchema = {
         type: 'object',
         required: ['email', 'password'],
         properties: {
-            // email: { type: 'string', format: 'email'},
             email: { type: 'string'},
             password: { type: 'string'}
         },
@@ -23,8 +22,31 @@ export const loginUserSchema = {
                         email: { type: 'string'},
                     }
                 },
-                token: { type: 'string'}
+                token: { type: 'string'},
+                refresh_token: { type: 'string'}
                 
+            }
+        }
+    }
+}
+
+
+export const refreshTokenSchema = {
+    tags: ['User'],
+    description: 'Refresh token',
+    body:{
+        type: 'object',
+        required: ['refreshToken'],
+        properties: {
+            refreshToken: { type: 'string'},
+        },
+        additionalProperties: false 
+    },
+    response: {
+        200: {
+            type: 'object',
+            properties: {
+                token: { type: 'string'}
             }
         }
     }
