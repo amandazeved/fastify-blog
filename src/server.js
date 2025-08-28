@@ -1,4 +1,5 @@
 import fastify from "fastify";
+import cors from '@fastify/cors'
 import dotenv from "dotenv";
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -16,6 +17,12 @@ const app = fastify({
         }
     }
 });
+
+// Configura o CORS
+await app.register(cors, {
+  origin: 'http://localhost:3000', // libera só para o React
+  methods: ['GET', 'POST', 'PUT', 'DELETE'], // métodos permitidos
+})
 
 // Plugins (Banco, Swagger, handler de erros)
 app.register(errorHandler);
