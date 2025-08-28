@@ -31,13 +31,29 @@ export default function postRepository(db){
             return rows[0] || null;
         },
 
-        async findAll(){
+        async findAll(page, limit){
+            const offset = (page - 1) * limit;
+
             const { rows } = await db.query(
                 `SELECT p.id, p.title, p.content, u.username, p.create_at
                 FROM posts p
-                JOIN users u ON u.id = p.user_id`
+                JOIN users u ON u.id = p.user_id
+                ORDER BY p.create_at DESC
+                LIMIT $1 OFFSET $2`,
+                [limit, offset]
             );
-            return rows;
+            const totalRes = await db.query(`SELECT COUNT(*) FROM posts`);
+            const total = parseInt(totalRes.rows[0].count, 10); // pega o valor do count e passa para base 10
+
+            return {
+                data: rows,
+                pagination: {
+                    total,
+                    page,
+                    limit,
+                    totalPages: Math.ceil(total / limit)
+                }
+            };
         },
 
         async delete(id){

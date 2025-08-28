@@ -22,7 +22,9 @@ export default async function postRoutes(fastify) {
     // listar todos os posts
     fastify.get("/post", {schema: listPostSchema}, async (request, reply) => {
         return withService(fastify, postRepository, postService, async (service)=> {
-            return service.getAllPosts();
+            const {page = 1, limit = 15} = request.query; 
+            
+            return service.getAllPosts(page, limit);
         })
     });
 

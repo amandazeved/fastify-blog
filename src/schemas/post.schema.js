@@ -53,18 +53,39 @@ export const updatePostSchema = {
 export const listPostSchema = {
     tags: ['Post'],
     description: 'Listar todos os post',
+    querystring:{
+        type: 'object',
+        properties: {
+            page: { type: 'integer', minimum: 1, default: 1},
+            limit: { type: 'integer', minimum: 1, maximum: 100, default: 15}
+        }
+    },
     response:{
         200: {
-            type: 'array',
-            items: {
-                type: 'object',
-                properties: {
-                    id: {type: 'string'},
-                    user_id: {type: 'string'},
-                    username: {type: 'string'},
-                    title: {type: 'string'},
-                    content: { type: 'string'},
-                    create_at: {type: "string", format: "date-time"}
+            type: 'object',
+            properties: {
+                data: {
+                    type: 'array',
+                    items: {
+                        type: 'object',
+                        properties: {
+                            id: {type: 'string'},
+                            user_id: {type: 'string'},
+                            username: {type: 'string'},
+                            title: {type: 'string'},
+                            content: { type: 'string'},
+                            create_at: {type: "string", format: "date-time"}
+                        }
+                    }
+                },
+                pagination: {
+                    type: 'object',
+                    properties: {
+                        total: {type: 'integer'},
+                        page: { type: 'integer' },
+                        limit: { type: 'integer' },
+                        totalPages: { type: 'integer' }
+                    }
                 }
             }
         }

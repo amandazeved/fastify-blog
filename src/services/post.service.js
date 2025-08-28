@@ -21,8 +21,8 @@ export default function postService(postRepository){
             return post;
         },
 
-        async getAllPosts(){
-            return postRepository.findAll();
+        async getAllPosts(page, limit){
+            return postRepository.findAll(page, limit);
         },
 
         async deletePost(id, user_id){   
