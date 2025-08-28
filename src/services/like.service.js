@@ -2,8 +2,17 @@
 export default function likeService(likeRepository){
     return {
         async createLike(user_id, post_id ){
-            const like = await likeRepository.create(user_id, post_id);
-            return like;
+            try {
+                const existingLike = await likeRepository.findByUserAndPost(post_id, user_id);
+                if (existingLike.lenght > 0){
+                    throw new Error("Usuário já curtiu este post");
+                }
+
+                const like = await likeRepository.create(user_id, post_id);
+                return like;
+            } catch (error) {
+                throw error;
+            }
         },
 
         async getAllPosts(post_id){

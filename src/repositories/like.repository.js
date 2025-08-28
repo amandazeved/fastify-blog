@@ -10,6 +10,14 @@ export default function likeRepository(db){
             return rows[0];
         },
 
+        async findByUserAndPost(post_id, user_id){
+            const {rows} = await db.query(
+                `SELECT * FROM likes WHERE post_id = $1 AND user_id= $2`,
+                [post_id, user_id]
+            );
+            return rows;
+        },
+
         async findAllByPost(post_id){
             const { rows } = await db.query(
                 `SELECT l.user_id, u.username
