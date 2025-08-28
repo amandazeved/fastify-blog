@@ -22,7 +22,7 @@ export default function postRepository(db){
 
         async findById(id){
             const { rows } = await db.query(
-                `SELECT p.id, p.title, p.content, u.username
+                `SELECT p.id, p.title, p.content, u.username, p.create_at
                 FROM posts p
                 JOIN users u ON u.id = p.user_id
                 WHERE p.id = $1`,
@@ -33,7 +33,7 @@ export default function postRepository(db){
 
         async findAll(){
             const { rows } = await db.query(
-                `SELECT p.id, p.title, p.content, u.username
+                `SELECT p.id, p.title, p.content, u.username, p.create_at
                 FROM posts p
                 JOIN users u ON u.id = p.user_id`
             );

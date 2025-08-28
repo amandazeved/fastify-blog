@@ -63,7 +63,8 @@ export const listPostSchema = {
                     user_id: {type: 'string'},
                     username: {type: 'string'},
                     title: {type: 'string'},
-                    content: { type: 'string'}
+                    content: { type: 'string'},
+                    create_at: {type: "string", format: "date-time"}
                 }
             }
         }
@@ -99,7 +100,8 @@ export const getPostSchema = {
                 user_id: {type: 'string'},
                 username: {type: 'string'},
                 title: {type: 'string'},
-                content: { type: 'string'}
+                content: { type: 'string'},
+                create_at: {type: "string", format: "date-time"}
             }
         }
     }
