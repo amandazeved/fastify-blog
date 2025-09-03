@@ -1,6 +1,6 @@
 {
   "name": "projeto_teste_fastify",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Firt API with Fastify",
   "main": "src/server.js",
   "type": "module",
