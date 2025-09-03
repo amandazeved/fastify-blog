@@ -26,7 +26,8 @@ export default async function userRoutes(fastify) {
         return withService(fastify, userRepository, userService, async (service) => {
             try {
                 const user = await service.login(request.body);
-                const token = fastify.jwt.sign({id: user.id, email: user.email});
+
+                const token = fastify.jwt.sign({id: user.id, email: user.email}, {expiresIn: '1h'});
                 const refresh_token = fastify.jwt.sign({id:user.id}, {expiresIn: '7d'});
 
                 reply.send({user, token, refresh_token});
@@ -38,12 +39,12 @@ export default async function userRoutes(fastify) {
 
     fastify.post("/refresh", {schema: refreshTokenSchema}, async (request, reply) => {
         try {
-            const { refreshtoken } = request.body;
-            const payload = fastify.jwt.verify(refreshtoken);
+            const { refresh_token } = request.body;
+            const payload = fastify.jwt.verify(refresh_token);
             const user_id = payload.id;
 
             const newToken = fastify.jwt.sign({id: user_id}, {expiresIn: '1h'});
-            reply.send({token : newTokwn});
+            reply.send({token : newToken});
         } catch (error) {
             reply.code(401).send({error: "Refresh token inválido ou expirado"});
         }

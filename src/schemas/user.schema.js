@@ -36,9 +36,9 @@ export const refreshTokenSchema = {
     description: 'Refresh token',
     body:{
         type: 'object',
-        required: ['refreshToken'],
+        required: ['refresh_token'],
         properties: {
-            refreshToken: { type: 'string'},
+            refresh_token: { type: 'string'},
         },
         additionalProperties: false 
     },

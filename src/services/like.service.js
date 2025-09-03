@@ -4,7 +4,7 @@ export default function likeService(likeRepository){
         async createLike(user_id, post_id ){
             try {
                 const existingLike = await likeRepository.findByUserAndPost(post_id, user_id);
-                if (existingLike.lenght > 0){
+                if (existingLike.length > 0){
                     throw new Error("Usuário já curtiu este post");
                 }
 
